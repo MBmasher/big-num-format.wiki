@@ -71,7 +71,7 @@ For base -illion in between 10-99, symbols are simply used to represent the unit
 
 The symbols are always placed in ascending order, i.e: units, tens, etc.
 
-e.g.
+#### Example
 
 ```python
 get_name(79, shorten=True)
@@ -125,6 +125,13 @@ e.g.
 e.g.
 
 "octogintillion" has the "x" flag, so when joining it with "tre", "s" should be placed in between them, i.e. "tresoctogintillion".
+
+#### Example
+
+```
+get_name(79, shorten=False)
+# 'octoseptuagintillion'
+```
 
 <a name="4"/>
 
