@@ -4,12 +4,12 @@ The Wikipedia page named [Names of large numbers](https://en.wikipedia.org/wiki/
 
 ### Contents 
 
-- [get_name() Function](#1)  
-- [Symbols](#2)  
-- [Words](#3)  
-- [Storing Names](#4)  
+- [get_name() Function](#get_name-function)  
+- [Symbols](#symbols)  
+- [Words](#words)  
+- [Storing Names](#storing-names)  
 
-<a name="1"/>
+<a name="get_name-function"/>
 
 ## get_name() Function
 
@@ -33,7 +33,7 @@ The main function used in big_num_format.py to find number names is the get_name
 
   Default value is False.
 
-<a name="2"/>
+<a name="symbols"/>
 
 ## Symbols
 
@@ -78,7 +78,7 @@ get_name(79, shorten=True)
 # 'OSg'
 ```
 
-<a name="3"/>
+<a name="words"/>
 
 ## Words
 
@@ -133,7 +133,7 @@ get_name(79, shorten=False)
 # 'octoseptuagintillion'
 ```
 
-<a name="4"/>
+<a name="storing-names"/>
 
 ## Storing Names
 
