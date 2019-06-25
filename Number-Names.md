@@ -13,25 +13,7 @@ The Wikipedia page named [Names of large numbers](https://en.wikipedia.org/wiki/
 
 ## get_name() Function
 
-The main function used in big_num_format.py to find number names is the get_name() function. Its arguments are as follows:
-
-`get_name(magnitude_over_3, shorten=False)`
-
-#### Explanation of arguments
-
-- `magnitude_over_3` is simply the floor of the power of 1000 of the number. e.g. 1 million would have a `magnitude_over_3` of 2.
-  The current maximum value for `magnitude_over_3` is 99.
-
-- `shorten` is a boolean that determines whether the function will return a symbol (comprised of a few letters) or a word. e.g.
-
-  ```python
-  get_name(30, shorten=False)
-  # 'novemvigintillion'
-  get_name(30, shorten=True)
-  # 'NVg'
-  ```
-
-  Default value is False.
+The main function used in big_num_format.py to find number names is the get_name() function. For more details, read up on the wiki page [big_num_format.py/#get_name](https://github.com/MBmasher/big-num-format/wiki/big_num_format.py#get_name)
 
 <a name="symbols"/>
 
