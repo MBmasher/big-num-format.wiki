@@ -17,8 +17,7 @@ A string, containing a number name.
 
 #### Arguments:
 
-- `magnitude_over_3`  - (int) The floor of the power of 1000 of the number. e.g. 1 million would have a `magnitude_over_3` of 2.
-  The current maximum value for `magnitude_over_3` is 100.
+- `magnitude_over_3`  - (int) The floor of the power of 1000 of the number. The current maximum value for `magnitude_over_3` is 100.
 - `shorten` - (bool) Determines whether the function will return a symbol (comprised of a few letters) or a word.
 
 #### Example:
