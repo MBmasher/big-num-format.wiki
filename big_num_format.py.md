@@ -41,7 +41,7 @@ A string, containing the formatted number.
 
 #### Arguments:
 
-- `number`  - (int, float) The number to be formatted.
+- `number`  - (int, float, string) The number to be formatted.
   Max value is 1e303.
 - `shorten` - (bool) Determines whether the function will return a symbol (comprised of a few letters) or a word.
 - `precision` - (int) How many number names to use.
