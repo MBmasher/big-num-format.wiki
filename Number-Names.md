@@ -110,7 +110,7 @@ e.g.
 
 #### Example
 
-```
+```python
 get_name(79, shorten=False)
 # 'octoseptuagintillion'
 ```
