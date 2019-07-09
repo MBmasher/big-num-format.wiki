@@ -13,7 +13,7 @@ The Wikipedia page named [Names of large numbers](https://en.wikipedia.org/wiki/
 
 ## get_name() Function
 
-The main function used in big_num_format.py to find number names is the get_name() function. For more details, read up on the wiki page [big_num_format.py/#get_name](/big_num_format.py#get_name)
+The main function used in big_num_format.py to find number names is the get_name() function. For more details, read up on the wiki page [big_num_format.py/#get_name](big_num_format.py#get_name)
 
 <a name="symbols"/>
 
