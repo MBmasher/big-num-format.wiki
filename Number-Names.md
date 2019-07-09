@@ -13,7 +13,7 @@ The Wikipedia page named [Names of large numbers](https://en.wikipedia.org/wiki/
 
 ## get_name() Function
 
-The main function used in big_num_format.py to find number names is the get_name() function. For more details, read up on the wiki page [big_num_format.py/#get_name](https://github.com/MBmasher/big-num-format/wiki/big_num_format.py#get_name)
+The main function used in big_num_format.py to find number names is the get_name() function. For more details, read up on the wiki page [big_num_format.py/#get_name](big_num_format.py#get_name)
 
 <a name="symbols"/>
 
@@ -39,25 +39,25 @@ For base -illion in between 1-9 inclusive, they have special cases.
 
 For base -illion in between 10-99, symbols are simply used to represent the units and tens digit of the base -illion and concatenated together.
 
-|       | **Units** | **Tens** |
-| ----- | --------- | -------- |
-| **1** | U         | De       |
-| **2** | D         | Vg       |
-| **3** | T         | Tg       |
-| **4** | q         | qg       |
-| **5** | Q         | Qg       |
-| **6** | s         | sg       |
-| **7** | S         | Sg       |
-| **8** | O         | Og       |
-| **9** | N         | Ng       |
+|       | **Units** | **Tens** | Hundreds |
+| ----- | --------- | -------- | -------- |
+| **1** | U         | De       | Cnt      |
+| **2** | D         | Vg       | Dcn      |
+| **3** | T         | Tg       | Tcn      |
+| **4** | q         | qg       | qgn      |
+| **5** | Q         | Qg       | Qgn      |
+| **6** | s         | sg       | scn      |
+| **7** | S         | Sg       | Sgn      |
+| **8** | O         | Og       | Ogn      |
+| **9** | N         | Ng       | Ngn      |
 
 The symbols are always placed in ascending order, i.e: units, tens, etc.
 
 #### Example
 
 ```python
-get_name(79, shorten=True)
-# 'OSg'
+get_name(834, shorten=True)
+# 'TTgOgn'
 ```
 
 <a name="words"/>
@@ -68,37 +68,39 @@ A special exception case is if the base -illion is 0. This returns a value of `t
 
 For base -illion in between 1-9 inclusive, they have special cases.
 
-| **Base -illion** | **Word**    |
-| ---------------- | ----------- |
-| **1**            | million     |
-| **2**            | billion     |
-| **3**            | trillion    |
-| **4**            | quadrillion |
-| **5**            | quintillion |
-| **6**            | sextillion  |
-| **7**            | septillion  |
-| **8**            | octillion   |
-| **9**            | nonillion   |
+| **Base -illion** | **Stem** |
+| ---------------- | -------- |
+| **1**            | mi       |
+| **2**            | bi       |
+| **3**            | tri      |
+| **4**            | quadri   |
+| **5**            | quinti   |
+| **6**            | sexti    |
+| **7**            | septi    |
+| **8**            | octi     |
+| **9**            | noni     |
 
 For base -illion in between 10-99, it is not as easy as joining some words together. Some stems have special "flags" which require specific characters to be placed in between them before joining.
 
-|       | **Units** | Units Flags | **Tens**          | Tens Flags |
-| ----- | --------- | ----------- | ----------------- | ---------- |
-| **1** | un        |             | decillion         | n          |
-| **2** | duo       |             | vigintillion      | m,s        |
-| **3** | tre       | s           | trigintillion     | n,s        |
-| **4** | quattuor  |             | quadragintillion  | n,s        |
-| **5** | quinqua   |             | quinquagintillion | n,s        |
-| **6** | se        | s,x         | sexagintillion    | n          |
-| **7** | septe     | m,n         | septuagintillion  | n          |
-| **8** | octo      |             | octogintillion    | m,x        |
-| **9** | nove      | m,n         | nonagintillion    |            |
+|       | **Units** | Units Flags | **Tens**     | Tens Flags | Hundreds     | Hundreds Flags |
+| ----- | --------- | ----------- | ------------ | ---------- | ------------ | -------------- |
+| **1** | un        |             | deci         | n          | centi        | n,x            |
+| **2** | duo       |             | viginti      | m,s        | ducenti      | n              |
+| **3** | tre       | s           | triginta     | n,s        | trecenti     | ns             |
+| **4** | quattuor  |             | quadraginta  | n,s        | quadringenti | ns             |
+| **5** | quinqua   |             | quinquaginta | n,s        | quingenti    | ns             |
+| **6** | se        | s,x         | sexaginta    | n          | sescenti     | n              |
+| **7** | septe     | m,n         | septuaginta  | n          | septingenti  | n              |
+| **8** | octo      |             | octoginta    | m,x        | octingenti   | m,x            |
+| **9** | nove      | m,n         | nonaginta    |            | nongenti     |                |
 
 These flags are special to units word stems. When joining a unit word stem with any other word stem, if they have a common flag, that flag character must be placed in between the two stems before joining.
 
 e.g.
 
-"septe" and "trigintillion" have the common "n" flag. So, when joining them, "n" must be placed in between them, i.e. "septentrigintillion".
+"septe" and "triginta" have the common "n" flag. So, when joining them, "n" must be placed in between them, i.e. "septentriginta".
+
+After combining all the stems together, the last character is omitted and "illion" is added to the end to get the final number name.
 
 #### Special Exception Case
 
@@ -106,13 +108,13 @@ e.g.
 
 e.g.
 
-"octogintillion" has the "x" flag, so when joining it with "tre", "s" should be placed in between them, i.e. "tresoctogintillion".
+"octoginta" has the "x" flag, so when joining it with "tre", "s" should be placed in between them, i.e. "tresoctoginta".
 
 #### Example
 
 ```python
-get_name(79, shorten=False)
-# 'octoseptuagintillion'
+get_name(834, shorten=False)
+# 'trestrigintaoctingentillion'
 ```
 
 <a name="storing-names"/>
@@ -127,9 +129,10 @@ Some of `words.txt`:
 
 ```
 thousand
-million,billion,trillion, ...
+mi,bi,tri, ...
 un,duo,tre_s, ...
-decillion_n,vigintillion_ms,trigintillion_ns, ...
+deci_n,viginti_ms,triginta_ns, ...
+centi_nx,ducenti_n,trecenti_ns, ...
 ```
 
 #### Lines
@@ -138,8 +141,8 @@ decillion_n,vigintillion_ms,trigintillion_ns, ...
 2. The second line contains the special cases where `magnitude_over_3` is in between 2-10.
 3. The third line contains the unit stems.
 4. The fourth line contains the tens stems.
+5. The fifth line contains the hundreds stems.
 
 #### Storing Flags
 
-Flags are simply stored by separating them from the stem with an underscore, e.g. `vigintillion_ms`.
-
+Flags are simply stored by separating them from the stem with an underscore, e.g. `viginti_ms`.
